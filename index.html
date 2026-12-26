@@ -4281,7 +4281,7 @@ normal = normalize(mix(normal, nonPerturbedNormal, smoothstep(.1,.7,texture2D(ro
   vec2 rip = rp.xy;
   vec3 V = normalize(cameraPosition - vW);
   float fres = .05 + .95*pow(1.0 - clamp(V.y,0.,1.), 4.0);
-  vec2 uv = vRefl.xy / vRefl.w + rip*.016;
+  vec2 uv = vRefl.xy / vRefl.w + rip*.034;
   float blur = mix(.012, .0028, wet);
   vec3 r = texture2D(reflMap, uv).rgb*2.;
   r += texture2D(reflMap, uv+vec2(blur,blur*2.)).rgb + texture2D(reflMap, uv+vec2(-blur,blur)).rgb;
@@ -4289,7 +4289,6 @@ normal = normalize(mix(normal, nonPerturbedNormal, smoothstep(.1,.7,texture2D(ro
   r = min(r/6., vec3(1.4));
   float k = mix(.12, 1.0, wet) * mix(.3, 1.0, fres) * reflOn;
   outgoingLight = outgoingLight*(1.0 - k*.45) + r*k;
-  outgoingLight += (vec3(.11,.15,.22) + min(r, vec3(.7))*.8) * min(rp.z, 1.0);   // sichtbare Ringe
   outgoingLight = min(outgoingLight, vec3(1.25));        // keine grellen Funkelpunkte
   #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
   DirectionalLightShadow ds = directionalLightShadows[0];
